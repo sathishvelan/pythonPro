@@ -20,4 +20,4 @@ if __name__ == "__main__":
     p1.join()
     p2.join()
 
-    print("All tasks are completed.")
+print("All tasks are completed.")

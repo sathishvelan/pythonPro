@@ -1,4 +1,5 @@
 pytest
+flask
 requests
 numpy
 pandas

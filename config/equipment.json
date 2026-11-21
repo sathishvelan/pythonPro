@@ -1,0 +1,11 @@
+ {   
+    "101":{
+        "id":101,
+        "name":"Flight Control Unit",
+        "type":"FCU",
+        "status":"Operational"
+    },
+    "102":{"id":102, "name":"Navigation System","type":"NS", "status":"Operational"},
+    "103":{"id":103, "name":"Communication Module","type":"CM", "status":"Operational"}
+
+ }
