@@ -1,6 +1,9 @@
-pytest
+'''pytest
+pytest-xdist
 flask
 requests
 numpy
 pandas
-matplotlib
+matplotlib'''
+robotframework
+robotframework-requests
