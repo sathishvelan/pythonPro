@@ -7,3 +7,4 @@ pandas
 matplotlib'''
 robotframework
 robotframework-requests
+robotframework-seleniumlibrary
