@@ -1,93 +1,141 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.5.1 (Python 3.12.10 on win32)" generated="2026-11-27T18:26:45.704022" rpa="false" schemaversion="5">
-<suite id="s1" name="Get Equipment" source="C:\pythonPro\Robot_API_Project\tests\get_equipment.robot">
-<test id="s1-t1" name="TC001_Test Get All Equipment" line="8">
+<robot generator="Robot 7.5.1 (Python 3.12.10 on win32)" generated="2026-11-27T22:29:53.147912" rpa="false" schemaversion="5">
+<suite id="s1" name="Test 2" source="C:\pythonPro\Robot_API_Project\tests\test_2.robot">
+<kw name="Create_API_Session" owner="equipment_keyword" type="SETUP">
 <kw name="Create Session" owner="RequestsLibrary">
-<msg time="2026-11-27T18:26:46.031666" level="INFO">Creating Session using : alias=Equipment_API, url=http://127.0.0.1:2002, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<msg time="2026-11-27T22:29:53.447575" level="INFO">Creating Session using : alias=Equipment_API, url=http://127.0.0.1:2002, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
 <arg>Equipment_API</arg>
 <arg>${BASE_URL}</arg>
 <doc>Create Session: create a HTTP session to a server</doc>
-<status status="PASS" start="2026-11-27T18:26:46.031666" elapsed="0.000000"/>
+<status status="PASS" start="2026-11-27T22:29:53.446575" elapsed="0.001000"/>
 </kw>
+<status status="PASS" start="2026-11-27T22:29:53.445571" elapsed="0.002004"/>
+</kw>
+<test id="s1-t1" name="TC1_GETALL" line="8">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Test1 Started</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-11-27T22:29:53.448584" elapsed="0.001910"/>
+</kw>
+<kw name="Get All Equipment" owner="equipment_keyword">
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-11-27T18:26:46.041733" level="INFO">GET Request : url=http://127.0.0.1:2002/api/equipment 
+<msg time="2026-11-27T22:29:53.460660" level="INFO">GET Request : url=http://127.0.0.1:2002/api/equipment 
  path_url=/api/equipment 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
  body=None 
  </msg>
-<msg time="2026-11-27T18:26:46.041733" level="INFO">GET Response : url=http://127.0.0.1:2002/api/equipment 
+<msg time="2026-11-27T22:29:53.461669" level="INFO">GET Response : url=http://127.0.0.1:2002/api/equipment 
  status=200, reason=OK 
- headers={'Server': 'Werkzeug/3.1.9 Python/3.12.10', 'Date': 'Fri, 27 Nov 2026 05:26:46 GMT', 'Content-Type': 'application/json', 'Content-Length': '227', 'Connection': 'close'} 
+ headers={'Server': 'Werkzeug/3.1.9 Python/3.12.10', 'Date': 'Fri, 27 Nov 2026 09:29:53 GMT', 'Content-Type': 'application/json', 'Content-Length': '227', 'Connection': 'close'} 
  body=[{"id":101,"name":"Flight Control Unit","status":"Operational","type":"FCU"},{"id":102,"name":"Navigation System","status":"Operational","type":"NS"},{"id":103,"name":"Communication Module","status":"Operational","type":"CM"}]
  
  </msg>
-<msg time="2026-11-27T18:26:46.041733" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<msg time="2026-11-27T22:29:53.461669" level="INFO">${response} = &lt;Response [200]&gt;</msg>
 <var>${response}</var>
 <arg>Equipment_API</arg>
 <arg>/api/equipment</arg>
+<arg>expected_status=200</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-11-27T18:26:46.039713" elapsed="0.002020"/>
+<status status="PASS" start="2026-11-27T22:29:53.450651" elapsed="0.011018"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-11-27T22:29:53.461669" elapsed="0.000000"/>
+</return>
+<msg time="2026-11-27T22:29:53.462653" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<status status="PASS" start="2026-11-27T22:29:53.450651" elapsed="0.012002"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-11-27T22:29:53.463660" level="INFO">${data} = [{'id': 101, 'name': 'Flight Control Unit', 'status': 'Operational', 'type': 'FCU'}, {'id': 102, 'name': 'Navigation System', 'status': 'Operational', 'type': 'NS'}, {'id': 103, 'name': 'Communication...</msg>
+<var>${data}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-11-27T22:29:53.462653" elapsed="0.001007"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
-<msg time="2026-11-27T18:26:46.050764" level="INFO">Argument types are:
+<msg time="2026-11-27T22:29:53.465667" level="INFO">Argument types are:
 &lt;class 'int'&gt;
 &lt;class 'str'&gt;</msg>
 <arg>${response.status_code}</arg>
 <arg>200</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-11-27T18:26:46.050009" elapsed="0.000755"/>
+<status status="PASS" start="2026-11-27T22:29:53.464653" elapsed="0.001014"/>
 </kw>
-<kw name="Log To Console" owner="BuiltIn">
-<arg>${response.json()}</arg>
-<doc>Logs the given message to the console.</doc>
-<status status="PASS" start="2026-11-27T18:26:46.051763" elapsed="0.001995"/>
+<kw name="Length Should Be" owner="BuiltIn">
+<msg time="2026-11-27T22:29:53.466655" level="INFO">Length is 3.</msg>
+<arg>${data}</arg>
+<arg>3</arg>
+<doc>Verifies that the length of the given item is correct.</doc>
+<status status="PASS" start="2026-11-27T22:29:53.465667" elapsed="0.000988"/>
 </kw>
-<status status="PASS" start="2026-11-27T18:26:46.031666" elapsed="0.022092"/>
+<status status="PASS" start="2026-11-27T22:29:53.447575" elapsed="0.019080"/>
 </test>
-<test id="s1-t2" name="TC002_Test Get one Equipment" line="14">
-<kw name="Create Session" owner="RequestsLibrary">
-<msg time="2026-11-27T18:26:46.055761" level="INFO">Creating Session using : alias=Equipment_API, url=http://127.0.0.1:2002, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
-<arg>Equipment_API</arg>
-<arg>${BASE_URL}</arg>
-<doc>Create Session: create a HTTP session to a server</doc>
-<status status="PASS" start="2026-11-27T18:26:46.055761" elapsed="0.000998"/>
+<test id="s1-t2" name="TC2_GETBYID" line="15">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Test2 Started</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-11-27T22:29:53.468653" elapsed="0.000000"/>
 </kw>
+<kw name="Get Equipment by ID" owner="equipment_keyword">
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-11-27T18:26:46.062765" level="INFO">GET Request : url=http://127.0.0.1:2002/api/equipment/103 
- path_url=/api/equipment/103 
+<msg time="2026-11-27T22:29:53.475654" level="INFO">GET Request : url=http://127.0.0.1:2002/api/equipment/102 
+ path_url=/api/equipment/102 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
  body=None 
  </msg>
-<msg time="2026-11-27T18:26:46.062765" level="INFO">GET Response : url=http://127.0.0.1:2002/api/equipment/103 
+<msg time="2026-11-27T22:29:53.475654" level="INFO">GET Response : url=http://127.0.0.1:2002/api/equipment/102 
  status=200, reason=OK 
- headers={'Server': 'Werkzeug/3.1.9 Python/3.12.10', 'Date': 'Fri, 27 Nov 2026 05:26:46 GMT', 'Content-Type': 'application/json', 'Content-Length': '78', 'Connection': 'close'} 
- body=[{"id":103,"name":"Communication Module","status":"Operational","type":"CM"}]
+ headers={'Server': 'Werkzeug/3.1.9 Python/3.12.10', 'Date': 'Fri, 27 Nov 2026 09:29:53 GMT', 'Content-Type': 'application/json', 'Content-Length': '75', 'Connection': 'close'} 
+ body=[{"id":102,"name":"Navigation System","status":"Operational","type":"NS"}]
  
  </msg>
-<msg time="2026-11-27T18:26:46.062765" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<msg time="2026-11-27T22:29:53.475654" level="INFO">${response} = &lt;Response [200]&gt;</msg>
 <var>${response}</var>
 <arg>Equipment_API</arg>
-<arg>/api/equipment/103</arg>
+<arg>/api/equipment/${equipment_id}</arg>
+<arg>expected_status=${expected_status}</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-11-27T18:26:46.056759" elapsed="0.006006"/>
+<status status="PASS" start="2026-11-27T22:29:53.469653" elapsed="0.006001"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-11-27T22:29:53.476659" elapsed="0.000000"/>
+</return>
+<msg time="2026-11-27T22:29:53.476659" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>102</arg>
+<arg>200</arg>
+<status status="PASS" start="2026-11-27T22:29:53.469653" elapsed="0.007006"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-11-27T22:29:53.478653" level="INFO">${data} = [{'id': 102, 'name': 'Navigation System', 'status': 'Operational', 'type': 'NS'}]</msg>
+<var>${data}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-11-27T22:29:53.477654" elapsed="0.001999"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
-<msg time="2026-11-27T18:26:46.064761" level="INFO">Argument types are:
+<msg time="2026-11-27T22:29:53.480653" level="INFO">Argument types are:
 &lt;class 'int'&gt;
 &lt;class 'str'&gt;</msg>
 <arg>${response.status_code}</arg>
 <arg>200</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-11-27T18:26:46.063771" elapsed="0.000990"/>
+<status status="PASS" start="2026-11-27T22:29:53.479653" elapsed="0.001000"/>
 </kw>
-<kw name="Log To Console" owner="BuiltIn">
-<arg>${response.json()}</arg>
-<doc>Logs the given message to the console.</doc>
-<status status="PASS" start="2026-11-27T18:26:46.064761" elapsed="0.001002"/>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-11-27T22:29:53.481657" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${data}[0][id]</arg>
+<arg>102</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-11-27T22:29:53.481657" elapsed="0.000000"/>
 </kw>
-<status status="PASS" start="2026-11-27T18:26:46.054763" elapsed="0.011000"/>
+<status status="PASS" start="2026-11-27T22:29:53.467653" elapsed="0.015000"/>
 </test>
-<status status="PASS" start="2026-11-27T18:26:45.704022" elapsed="0.364739"/>
+<status status="PASS" start="2026-11-27T22:29:53.150914" elapsed="0.332740"/>
 </suite>
 <statistics>
 <total>
@@ -96,7 +144,7 @@
 <tag>
 </tag>
 <suite>
-<stat name="Get Equipment" id="s1" pass="2" fail="0" skip="0">Get Equipment</stat>
+<stat name="Test 2" id="s1" pass="2" fail="0" skip="0">Test 2</stat>
 </suite>
 </statistics>
 <errors>

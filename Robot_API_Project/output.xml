@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.10 on win32)" generated="2026-11-27T20:24:34.554291" rpa="false" schemaversion="5">
+<suite id="s1" name="Test 2" source="C:\pythonPro\Robot_API_Project\tests\test_2.robot">
+<test id="s1-t1" name="TC1_GETALL" line="9">
+<kw name="log To Console Test1 Started">
+<msg time="2026-11-27T20:24:34.649869" level="FAIL">No keyword with name 'log To Console Test1 Started' found. Did you try using keyword 'BuiltIn.Log' or 'BuiltIn.Log To Console' and forgot to use enough whitespace between keyword and arguments?</msg>
+<status status="FAIL" start="2026-11-27T20:24:34.649869" elapsed="0.000000">No keyword with name 'log To Console Test1 Started' found. Did you try using keyword 'BuiltIn.Log' or 'BuiltIn.Log To Console' and forgot to use enough whitespace between keyword and arguments?</status>
+</kw>
+<kw name="Get All Equipment">
+<var>${response}</var>
+<status status="NOT RUN" start="2026-11-27T20:24:34.649869" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${data}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="NOT RUN" start="2026-11-27T20:24:34.650870" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${response.status_code}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="NOT RUN" start="2026-11-27T20:24:34.650870" elapsed="0.000000"/>
+</kw>
+<kw name="Length Should Be" owner="BuiltIn">
+<arg>${data}</arg>
+<arg>3</arg>
+<doc>Verifies that the length of the given item is correct.</doc>
+<status status="NOT RUN" start="2026-11-27T20:24:34.651866" elapsed="0.000000"/>
+</kw>
+<status status="FAIL" start="2026-11-27T20:24:34.646867" elapsed="0.004999">No keyword with name 'log To Console Test1 Started' found. Did you try using keyword 'BuiltIn.Log' or 'BuiltIn.Log To Console' and forgot to use enough whitespace between keyword and arguments?</status>
+</test>
+<status status="FAIL" start="2026-11-27T20:24:34.556284" elapsed="0.099586"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test 2" id="s1" pass="0" fail="1" skip="0">Test 2</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-11-27T20:24:34.545299" level="ERROR">Error in file 'C:\pythonPro\Robot_API_Project\tests\test_2.robot' on line 2: Non-existing setting 'Resource Resources/equipment_keyword.resource'.</msg>
+<msg time="2026-11-27T20:24:34.545299" level="ERROR">Error in file 'C:\pythonPro\Robot_API_Project\tests\test_2.robot' on line 4: Non-existing setting 'Suite Setup Create_API_Session'.</msg>
+</errors>
+</robot>
