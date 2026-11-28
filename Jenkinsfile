@@ -21,7 +21,7 @@ pipeline{
       }
     }
 
-    state('Execute API Test'){
+    stage('Execute API Test'){
       steps{
         bat '''python -m robot test_2.robot'''
       }
